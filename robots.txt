@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ayhanazadfar1-dot.github.io/q-pc-super-hub/sitemap.xml
