@@ -103,7 +103,7 @@
   document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase();document.querySelectorAll('.tool').forEach(el=>el.classList.toggle('hidden',!((el.dataset.key+' '+el.innerText).toLowerCase().includes(q))))});
   const form=document.getElementById('chatForm'), input=document.getElementById('chatInput'), box=document.getElementById('chatbox'), statusText=document.getElementById('aiStatus'), sendBtn=document.getElementById('sendBtn');
   // Replace this with your deployed Cloudflare Worker URL after setup.
-  const AI_ENDPOINT = 'https://YOUR-WORKER.workers.dev/chat';
+  const AI_ENDPOINT = '/api/chat';
   function bubble(text,kind){const el=document.createElement('div');el.className='bubble '+kind;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;return el}
   form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message)return;bubble(message,'user');input.value='';sendBtn.disabled=true;const wait=bubble(lang==='fa'?'در حال دریافت پاسخ...':'Thinking...','bot');
     try{if(AI_ENDPOINT.includes('YOUR-WORKER'))throw new Error('NOT_CONFIGURED');const response=await fetch(AI_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,language:lang})});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();wait.textContent=data.reply|| (lang==='fa'?'پاسخی دریافت نشد.':'No reply received.')}
